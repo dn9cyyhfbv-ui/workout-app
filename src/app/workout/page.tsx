@@ -392,13 +392,13 @@ function SetRow({
 
   return (
     <div className={`rounded-xl p-2 ${set.completed ? "bg-primary/15" : "bg-white/5"}`}>
-      <div className="grid grid-cols-[2rem_1fr_1fr_1fr_auto] items-center gap-2">
+      <div className="grid grid-cols-[1.5rem_1fr_1fr_1fr] items-center gap-2 md:grid-cols-[2rem_1fr_1fr_1fr_auto]">
         <p className="text-center text-sm text-muted-foreground">{set.setIndex + 1}</p>
-        <Input value={weight} onChange={(event) => setWeight(event.target.value)} inputMode="decimal" placeholder="Load" />
-        <Input value={reps} onChange={(event) => setReps(event.target.value)} inputMode="numeric" placeholder="Reps" />
-        <Input value={rir} onChange={(event) => setRir(event.target.value)} inputMode="numeric" placeholder="RIR" />
+        <Input className="h-11 text-base" value={weight} onChange={(event) => setWeight(event.target.value)} inputMode="decimal" placeholder="Load" />
+        <Input className="h-11 text-base" value={reps} onChange={(event) => setReps(event.target.value)} inputMode="numeric" placeholder="Reps" />
+        <Input className="h-11 text-base" value={rir} onChange={(event) => setRir(event.target.value)} inputMode="numeric" placeholder="RIR" />
         <Button
-          size="sm"
+          className="col-span-4 h-11 md:col-span-1"
           variant={set.completed ? "secondary" : "default"}
           onClick={() =>
             void onSave(

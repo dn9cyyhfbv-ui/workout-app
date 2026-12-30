@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { InstallHint } from "@/components/install-hint";
 import { StatusPanel } from "@/components/status-panel";
 import { useTraining } from "@/components/training-provider";
 import { api } from "@/lib/format";
@@ -52,6 +53,8 @@ export default function TodayPage() {
           Prescribe the week from volume landmarks and RIR, then log every set the way you would on the gym floor.
         </p>
       </div>
+
+      <InstallHint />
 
       {snapshot.simulated ? (
         <p className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs text-muted-foreground">

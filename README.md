@@ -16,6 +16,10 @@ npm run dev
 
 The dev server listens on [http://127.0.0.1:43147](http://127.0.0.1:43147).
 
+## iPhone
+
+Meso is a home-screen web app. After it is published, open the link in Safari, tap Share, then Add to Home Screen. It launches full screen with the Meso icon.
+
 Local data lives in `.pglite/`. When `DATABASE_URL` is set, the app uses Postgres instead.
 
 ## How a block works

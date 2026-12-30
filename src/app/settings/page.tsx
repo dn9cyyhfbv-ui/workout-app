@@ -42,6 +42,14 @@ export default function SettingsPage() {
       </div>
       <Card>
         <CardHeader>
+          <CardTitle>iPhone</CardTitle>
+          <CardDescription>
+            Open Meso in Safari, tap Share, then Add to Home Screen. It launches full screen from the icon.
+          </CardDescription>
+        </CardHeader>
+      </Card>
+      <Card>
+        <CardHeader>
           <CardTitle>Load units</CardTitle>
           <CardDescription>Used for suggested jumps and the log.</CardDescription>
         </CardHeader>

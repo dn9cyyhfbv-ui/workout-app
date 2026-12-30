@@ -61,7 +61,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-white/10 px-4 py-3 md:hidden">
+        <header className="flex items-center justify-between border-b border-white/10 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:hidden">
           <div>
             <p className="font-heading text-2xl leading-none">Meso</p>
             <p className="text-[11px] tracking-[0.16em] text-primary uppercase">Train the block</p>
@@ -72,11 +72,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           ) : null}
         </header>
-        <main className={cn("mx-auto w-full max-w-5xl flex-1 px-4 py-5", inWorkout ? "pb-28" : "pb-24 md:pb-8")}>
+        <main className={cn("mx-auto w-full max-w-5xl flex-1 px-4 py-5", inWorkout ? "pb-[calc(7rem+env(safe-area-inset-bottom))]" : "pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-8")}>
           {children}
         </main>
         {!inWorkout ? (
-          <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-white/10 bg-[#161410]/95 px-1 py-2 backdrop-blur md:hidden">
+          <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-white/10 bg-[#161410]/95 px-1 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
             {NAV.map((item) => {
               const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               const Icon = item.icon;
