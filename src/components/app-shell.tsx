@@ -15,12 +15,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className="sticky top-0 z-20 border-b border-border bg-white/90 px-4 pb-3 pt-[max(0.85rem,env(safe-area-inset-top))] backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-border bg-black/90 px-4 pb-3 pt-[max(0.85rem,env(safe-area-inset-top))] backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2 text-2xl font-bold tracking-tighter">
-            <span className="brand" aria-hidden="true"><i/><i/><i/></span>Meso
+            <span className="brand" aria-hidden="true"><i/><i/><i/></span>Outwork
           </Link>
-          <nav className="flex gap-1 rounded-full bg-stone-100 p-1">
+          <nav className="flex gap-1 rounded-full bg-neutral-900 p-1">
             {NAV.map((item) => {
               const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               const Icon = item.icon;
@@ -30,7 +30,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   className={cn(
                     "flex items-center gap-2 rounded-full px-3 py-1.5 text-sm",
-                    active ? "bg-white shadow-sm text-primary" : "text-muted-foreground",
+                    active ? "bg-black shadow-sm text-primary" : "text-muted-foreground",
                   )}
                 >
                   <Icon className="size-4" />

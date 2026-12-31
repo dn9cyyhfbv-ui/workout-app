@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Meso",
-    short_name: "Meso",
+    name: "Outwork",
+    short_name: "Outwork",
     description: "A week board and a simple session log for progressive overload.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0c0d10",
-    theme_color: "#0c0d10",
+    background_color: "#000000",
+    theme_color: "#000000",
     orientation: "portrait",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

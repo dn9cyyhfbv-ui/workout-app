@@ -55,7 +55,7 @@ export function VoicePanel({
   }
 
   return (
-    <section className="rounded-2xl border border-border bg-white p-4">
+    <section className="rounded-2xl border border-border bg-black p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-heading text-2xl">Say it</p>
@@ -76,7 +76,7 @@ export function VoicePanel({
           value={heard}
           onChange={(event) => setHeard(event.target.value)}
           placeholder="Or type: bench press 185, 3 sets of 8, hard"
-          className="h-11 flex-1 rounded-xl border border-border bg-white px-3 text-sm"
+          className="h-11 flex-1 rounded-xl border border-border bg-black px-3 text-sm"
         />
         <Button type="submit" variant="outline">
           Use

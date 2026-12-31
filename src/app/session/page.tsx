@@ -190,7 +190,7 @@ function SessionForm({
       <label className="block text-sm text-muted-foreground">
         Activity
         <select
-          className="mt-1 h-12 w-full rounded-2xl border border-border bg-white px-3 text-base"
+          className="mt-1 h-12 w-full rounded-2xl border border-border bg-black px-3 text-base"
           value={activity}
           onChange={(event) => {
             const next = event.target.value as ActivityId | "";
@@ -224,9 +224,9 @@ function SessionForm({
           {lifts.map((lift, index) => {
             const previous = lift.exerciseId ? previousLift(snapshot, lift.exerciseId, day) : null;
             return (
-              <article key={`${lift.exerciseId}-${index}`} className="rounded-2xl border border-border bg-white p-4">
+              <article key={`${lift.exerciseId}-${index}`} className="rounded-2xl border border-border bg-black p-4">
                 <select
-                  className="h-11 w-full rounded-xl border border-border bg-white px-3"
+                  className="h-11 w-full rounded-xl border border-border bg-black px-3"
                   value={lift.exerciseId}
                   onChange={(event) => updateLift(index, { exerciseId: event.target.value })}
                 >
@@ -251,7 +251,7 @@ function SessionForm({
                       onChange={(event) => updateLift(index, { weight: event.target.value })}
                       inputMode="decimal"
                       placeholder={`Weight ${snapshot.units}`}
-                      className="h-12 rounded-xl border border-border bg-white px-3"
+                      className="h-12 rounded-xl border border-border bg-black px-3"
                     />
                   </label>
                   <label>Sets
@@ -260,7 +260,7 @@ function SessionForm({
                       onChange={(event) => updateLift(index, { sets: event.target.value })}
                       inputMode="numeric"
                       placeholder="Sets"
-                      className="h-12 rounded-xl border border-border bg-white px-3"
+                      className="h-12 rounded-xl border border-border bg-black px-3"
                     />
                   </label>
                   <label>Reps
@@ -269,14 +269,14 @@ function SessionForm({
                       onChange={(event) => updateLift(index, { reps: event.target.value })}
                       inputMode="numeric"
                       placeholder="Reps"
-                      className="h-12 rounded-xl border border-border bg-white px-3"
+                      className="h-12 rounded-xl border border-border bg-black px-3"
                     />
                   </label>
                   <label>Effort
                     <select
                       value={lift.effort}
                       onChange={(event) => updateLift(index, { effort: event.target.value as Effort | "" })}
-                      className="h-12 rounded-xl border border-border bg-white px-3"
+                      className="h-12 rounded-xl border border-border bg-black px-3"
                     >
                       <option value="">Effort</option>
                       {EFFORTS.map((item) => (
@@ -301,7 +301,7 @@ function SessionForm({
       ) : null}
 
       {kind === "run" ? (
-        <section className="rounded-2xl border border-border bg-white p-4">
+        <section className="rounded-2xl border border-border bg-black p-4">
           <p className="text-sm text-primary">
             {lastRun
               ? `Last ${activity === "short_run" ? "short" : "long"} run: ${lastRun.miles ?? "—"} miles at ${formatPace(lastRun.paceSeconds)}${lastRun.effort ? ` · ${lastRun.effort}` : ""}`
@@ -313,18 +313,18 @@ function SessionForm({
               onChange={(event) => setMiles(event.target.value)}
               inputMode="decimal"
               placeholder="Miles"
-              className="h-12 rounded-xl border border-border bg-white px-3"
+              className="h-12 rounded-xl border border-border bg-black px-3"
             />
             <input
               value={pace}
               onChange={(event) => setPace(event.target.value)}
               placeholder="Pace, like 9:30"
-              className="h-12 rounded-xl border border-border bg-white px-3"
+              className="h-12 rounded-xl border border-border bg-black px-3"
             />
             <select
               value={effort}
               onChange={(event) => setEffort(event.target.value as Effort | "")}
-              className="h-12 rounded-xl border border-border bg-white px-3"
+              className="h-12 rounded-xl border border-border bg-black px-3"
             >
               <option value="">Effort</option>
               {EFFORTS.map((item) => (
@@ -338,12 +338,12 @@ function SessionForm({
       ) : null}
 
       {kind === "soccer" ? (
-        <section className="rounded-2xl border border-border bg-white p-4">
+        <section className="rounded-2xl border border-border bg-black p-4">
           <p className="text-sm text-muted-foreground">Soccer only needs how it felt.</p>
           <select
             value={effort}
             onChange={(event) => setEffort(event.target.value as Effort | "")}
-            className="mt-3 h-12 w-full rounded-xl border border-border bg-white px-3"
+            className="mt-3 h-12 w-full rounded-xl border border-border bg-black px-3"
           >
             <option value="">Effort</option>
             {EFFORTS.map((item) => (

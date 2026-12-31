@@ -182,7 +182,7 @@ export default function BoardPage() {
                   );
                 })}
               </div>
-              <aside className="rounded-2xl border border-border bg-white p-4">
+              <aside className="rounded-2xl border border-border bg-black p-4">
                 <p className="text-[11px] tracking-[0.16em] text-muted-foreground uppercase">Week {weekIndex + 1}</p>
                 <p className="mt-3 font-heading text-2xl leading-none">{Math.round(totals.weight).toLocaleString()}</p>
                 <p className="text-xs text-muted-foreground">{board.units} lifted</p>
@@ -196,7 +196,7 @@ export default function BoardPage() {
 
       <details className="settings">
         <summary><SlidersHorizontal size={17}/> Edit weekly split</summary>
-      <section className="rounded-2xl border border-border bg-white p-4">
+      <section className="rounded-2xl border border-border bg-black p-4">
         <h2 className="font-heading text-2xl">Usual week</h2>
         <p className="mt-1 text-sm text-muted-foreground">Set the activity each weekday starts with. Any day on the board can still be changed.</p>
         <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-7">
@@ -204,7 +204,7 @@ export default function BoardPage() {
             <label key={label} className="text-xs text-muted-foreground">
               {label}
               <select
-                className="mt-1 h-10 w-full rounded-xl border border-border bg-white px-2 text-sm text-foreground"
+                className="mt-1 h-10 w-full rounded-xl border border-border bg-black px-2 text-sm text-foreground"
                 value={board.weekTemplate[index] ?? ""}
                 disabled={busy}
                 onChange={(event) =>
@@ -223,7 +223,7 @@ export default function BoardPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-white p-4">
+      <section className="rounded-2xl border border-border bg-black p-4">
         <h2 className="font-heading text-2xl">My split</h2>
         <p className="mt-1 text-sm text-muted-foreground">Put the lifts you want on each lifting day. The session page starts from this list.</p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -232,7 +232,7 @@ export default function BoardPage() {
               key={item.id}
               type="button"
               onClick={() => setSplitDay(item.id)}
-              className={`rounded-full px-3 py-1 text-sm ${splitDay === item.id ? "bg-primary text-white" : "bg-stone-100"}`}
+              className={`rounded-full px-3 py-1 text-sm ${splitDay === item.id ? "bg-primary text-white" : "bg-neutral-900"}`}
             >
               {item.label}
             </button>
@@ -253,7 +253,7 @@ export default function BoardPage() {
                     )
                   }
                   className={`rounded-2xl border px-3 py-2 text-left text-sm ${
-                    selected ? "border-primary bg-emerald-50" : "border-border bg-stone-50"
+                    selected ? "border-primary bg-red-950" : "border-border bg-neutral-950"
                   }`}
                 >
                   {exercise.name}
@@ -273,7 +273,7 @@ export default function BoardPage() {
             value={customName}
             onChange={(event) => setCustomName(event.target.value)}
             placeholder="Add a lift that is not on the list"
-            className="h-11 flex-1 rounded-xl border border-border bg-white px-3 text-sm"
+            className="h-11 flex-1 rounded-xl border border-border bg-black px-3 text-sm"
           />
           <Button type="submit" variant="outline" disabled={busy}>
             Add lift

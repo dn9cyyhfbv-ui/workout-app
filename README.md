@@ -1,6 +1,6 @@
-# Meso
+# Outwork
 
-Meso is a simple training board. The point is to lift more than last time.
+Outwork is a simple training board. The point is to lift more than last time.
 
 ## Use it
 

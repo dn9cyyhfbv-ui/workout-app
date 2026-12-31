@@ -17,7 +17,7 @@ export function RestTimer() {
   const rest = String(seconds % 60).padStart(2, "0");
 
   return (
-    <section className="timer rounded-2xl border border-border bg-white p-4">
+    <section className="timer rounded-2xl border border-border bg-black p-4">
       <p className="text-xs tracking-[0.18em] text-primary uppercase">Rest</p>
       <p className="font-heading text-3xl leading-none">
         {minutes}:{rest}

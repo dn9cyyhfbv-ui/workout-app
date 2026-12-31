@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" preserveAspectRatio="none">
 <defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c9e3db"/><stop offset="1" stop-color="#fff2ce"/></linearGradient>
-<linearGradient id="fog"><stop stop-color="#e4efe6"/><stop offset=".23" stop-color="#e4efe6" stop-opacity=".96"/><stop offset=".7" stop-color="#e4efe6" stop-opacity="0"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3a1212"/><stop offset="1" stop-color="#140808"/></linearGradient>
+<linearGradient id="fog"><stop stop-color="#1a0b0b"/><stop offset=".23" stop-color="#1a0b0b" stop-opacity=".96"/><stop offset=".7" stop-color="#1a0b0b" stop-opacity="0"/></linearGradient>
 <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
 </defs>
 <path fill="url(#sky)" d="M0 0H1000V220H0z"/>
-<circle cx="750" cy="91" r="53" fill="#fff8db"/>
-<path fill="#b1cfc0" d="M0 150L383 109 433 119 562 71 585 77 610 71 720 120 779 98 814 100 950 38 1000 47V220H0"/>
-<path fill="#83b29f" d="M0 178Q285 176 420 110L475 92 508 99 570 124 631 128 706 151 810 112 843 107 920 76 1000 52V220H0"/>
-<path fill="#518b78" d="M0 190L350 168 536 121 563 120 650 150 764 177 894 132 1000 105V220H0"/>
-<path fill="#306956" d="M0 195Q463 120 630 172T1000 137V220H0"/>
-<path fill="#184a40" d="M540 220Q701 195 827 136L889 117 924 95 1000 72V220"/>
+<circle cx="750" cy="91" r="53" fill="#f0c2b8"/>
+<path fill="#8d3a3a" d="M0 150L383 109 433 119 562 71 585 77 610 71 720 120 779 98 814 100 950 38 1000 47V220H0"/>
+<path fill="#6e2424" d="M0 178Q285 176 420 110L475 92 508 99 570 124 631 128 706 151 810 112 843 107 920 76 1000 52V220H0"/>
+<path fill="#4a1616" d="M0 190L350 168 536 121 563 120 650 150 764 177 894 132 1000 105V220H0"/>
+<path fill="#2c0d0d" d="M0 195Q463 120 630 172T1000 137V220H0"/>
+<path fill="#140606" d="M540 220Q701 195 827 136L889 117 924 95 1000 72V220"/>
 <path fill="url(#fog)" d="M0 0H1000V220H0z"/>
 <path filter="url(#grain)" opacity=".14" d="M0 0H1000V220H0z"/>
 </svg>

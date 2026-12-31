@@ -5,12 +5,12 @@ import { TrainingProvider } from "@/components/training-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Meso — lift more than last time",
+  title: "Outwork — lift more than last time",
   description: "A week board and a simple session log for lifting more than you did before.",
-  applicationName: "Meso",
+  applicationName: "Outwork",
   appleWebApp: {
     capable: true,
-    title: "Meso",
+    title: "Outwork",
     statusBarStyle: "black-translucent",
   },
   other: {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f8f5",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <TrainingProvider>
-          <Suspense fallback={<div className="p-6 text-sm text-zinc-400">Loading Meso…</div>}>
+          <Suspense fallback={<div className="p-6 text-sm text-zinc-400">Loading Outwork…</div>}>
             <AppShell>{children}</AppShell>
           </Suspense>
         </TrainingProvider>
