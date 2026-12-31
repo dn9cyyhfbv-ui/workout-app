@@ -13,17 +13,17 @@ export function StatusPanel({
 }) {
   if (loading) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-card p-6">
-        <p className="font-heading text-2xl">Loading the floor</p>
-        <p className="mt-2 text-sm text-muted-foreground">Pulling your block, last sets, and weekly volume.</p>
+      <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
+        <p className="font-heading text-3xl">Loading the board</p>
+        <p className="mt-2 text-sm text-zinc-400">Pulling this week and your last sessions.</p>
       </div>
     );
   }
   if (error) {
     return (
-      <div className="rounded-2xl border border-destructive/40 bg-card p-6">
-        <p className="font-heading text-2xl">Could not load training</p>
-        <p className="mt-2 text-sm text-muted-foreground">{error}</p>
+      <div className="rounded-3xl border border-red-400/40 bg-white/5 p-6">
+        <p className="font-heading text-3xl">Could not load training</p>
+        <p className="mt-2 text-sm text-zinc-400">{error}</p>
         <Button className="mt-4" onClick={onRetry}>
           Try again
         </Button>

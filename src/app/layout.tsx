@@ -22,8 +22,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Meso — workout tracking",
-  description: "Mesocycle training with gym-floor logging, RIR targets, and weekly volume landmarks.",
+  title: "Meso — lift more than last time",
+  description: "A week board and a simple session log for lifting more than you did before.",
   applicationName: "Meso",
   appleWebApp: {
     capable: true,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1a1712",
+  themeColor: "#0c0d10",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -57,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <TrainingProvider>
-          <Suspense fallback={<div className="p-6 text-sm text-muted-foreground">Loading Meso…</div>}>
+          <Suspense fallback={<div className="p-6 text-sm text-zinc-400">Loading Meso…</div>}>
             <AppShell>{children}</AppShell>
           </Suspense>
         </TrainingProvider>

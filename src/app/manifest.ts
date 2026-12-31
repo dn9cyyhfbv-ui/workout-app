@@ -4,11 +4,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Meso",
     short_name: "Meso",
-    description: "Mesocycle training with gym-floor logging, RIR targets, and weekly volume landmarks.",
+    description: "A week board and a simple session log for progressive overload.",
     start_url: "/",
     display: "standalone",
-    background_color: "#1a1712",
-    theme_color: "#1a1712",
+    background_color: "#0c0d10",
+    theme_color: "#0c0d10",
     orientation: "portrait",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
