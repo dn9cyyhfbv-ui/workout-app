@@ -98,7 +98,7 @@ export default function BoardPage() {
     }
     if (command.type === "status") {
       await save({ day: today, status: command.status });
-      setMessage(command.status === "done" ? "Today is marked green." : "Today is marked red.");
+      setMessage(command.status === "done" ? "Today is marked red." : "Today is marked missed.");
       return;
     }
     setMessage("On the board, say the activity or whether today is done. Log the session on the Session page.");

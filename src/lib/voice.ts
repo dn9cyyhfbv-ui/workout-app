@@ -112,10 +112,10 @@ export function parseVoice(raw: string, exercises: Exercise[]): VoiceCommand {
   const text = wordsToNumbers(normalize(raw));
   if (!text) return { type: "unknown", text: raw };
 
-  if (/\b(done|completed|finished|green)\b/.test(text) && !/\bnot\b/.test(text)) {
+  if (/\b(done|completed|finished|red)\b/.test(text) && !/\bnot\b/.test(text)) {
     return { type: "status", status: "done" };
   }
-  if (/\b(missed|skipped|red|did not|didn't)\b/.test(text)) {
+  if (/\b(missed|skipped|did not|didn't)\b/.test(text)) {
     return { type: "status", status: "missed" };
   }
 

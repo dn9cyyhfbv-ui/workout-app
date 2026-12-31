@@ -129,7 +129,7 @@ function SessionForm({
         }),
       });
       setSnapshot(next);
-      setMessage("Saved. That day is green on the board.");
+      setMessage("Saved. That day is red on the board.");
     } catch (err) {
       setMessage(err instanceof Error ? err.message : "Could not save the session.");
     } finally {

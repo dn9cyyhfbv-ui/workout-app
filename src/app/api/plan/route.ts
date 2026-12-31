@@ -40,7 +40,7 @@ export async function POST(request: Request) {
             : body.status === "done" || body.status === "missed"
               ? body.status
               : undefined;
-      if (body.status !== undefined && status === undefined) return json({ error: "Mark the day green or red." }, 400);
+      if (body.status !== undefined && status === undefined) return json({ error: "Mark the day done or missed." }, 400);
       await savePlanDay(auth.owner, {
         day: body.day,
         activity: body.activity === undefined ? undefined : activity,
