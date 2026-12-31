@@ -1,25 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Barlow_Condensed, Geist_Mono, Source_Sans_3 } from "next/font/google";
 import { AppShell } from "@/components/app-shell";
 import { TrainingProvider } from "@/components/training-provider";
 import "./globals.css";
-
-const sourceSans = Source_Sans_3({
-  variable: "--font-sans",
-  subsets: ["latin"],
-});
-
-const barlow = Barlow_Condensed({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Meso — lift more than last time",
@@ -43,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0d10",
+  themeColor: "#f7f8f5",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -53,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sourceSans.variable} ${barlow.variable} ${geistMono.variable} dark h-full antialiased`}
+      className="h-full antialiased"
     >
       <body className="min-h-full flex flex-col">
         <TrainingProvider>

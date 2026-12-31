@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight, Check, X, ChevronLeft, ChevronRight, Mic, SlidersHorizontal, Dumbbell, Footprints, Goal, Plus } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -56,6 +57,7 @@ export default function BoardPage() {
   }
 
   const board = snapshot;
+  const current = activityFor(board, today);
 
   async function save(body: Record<string, unknown>) {
     setBusy(true);
@@ -106,124 +108,103 @@ export default function BoardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-xs tracking-[0.2em] text-amber-300 uppercase">Week board</p>
-          <h1 className="font-heading text-5xl leading-none md:text-6xl">What you train</h1>
-          <p className="mt-2 max-w-xl text-zinc-300">
-            Pick the day, do the work, and beat last time. Green means it got done. Red means it did not.
-          </p>
-        </div>
+      <section className="hero">
+        <p>Today · {formatDayLabel(today)}</p>
+        <h1>{current ? ACTIVITY_LABEL[current] : "Plan your workout"}</h1>
+        <Link href={`/session?day=${today}`}>{board.logs.some(log => log.day === today) ? "View session" : "Start session"} <ArrowRight size={17}/></Link>
+      </section>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-heading text-2xl">Training board</h2>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => setWeekStart(addDays(weekStart, -7))}>
-            Earlier
+            <ChevronLeft aria-label="Earlier" />
           </Button>
           <Button variant="outline" onClick={() => setWeekStart(mondayOf(today))}>
             This week
           </Button>
           <Button variant="outline" onClick={() => setWeekStart(addDays(weekStart, 7))}>
-            Later
+            <ChevronRight aria-label="Later" />
           </Button>
         </div>
       </div>
 
-      {board.simulated ? (
-        <p className="rounded-2xl border border-white/10 bg-white/5 px-3 py-2 text-xs text-zinc-400">
-          Local preview is using a simulated viewer, so this log stays on this machine.
-        </p>
-      ) : null}
-
-      <VoicePanel hint="Say “today is upper” or “mark today done.”" onHeard={(text) => void hear(text)} />
-
+      <details className="voice"><summary><Mic size={16}/> Voice entry</summary><VoicePanel hint="Say “today is upper” or “mark today done.”" onHeard={(text) => void hear(text)} /></details>
       <div className="space-y-4">
         {weeks.map((monday, weekIndex) => {
           const totals = weekTotals(board, monday);
           return (
-            <section key={monday} className="grid gap-3 lg:grid-cols-[1fr_9.5rem]">
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+            <section key={monday} className="week">
+              <div className="days">
                 {WEEKDAYS.map((label, index) => {
                   const day = addDays(monday, index);
                   const activity = activityFor(board, day);
                   const status = statusFor(board, day);
-                  const tone =
-                    status === "done"
-                      ? "border-emerald-400/70 bg-emerald-500/20"
-                      : status === "missed"
-                        ? "border-red-400/70 bg-red-500/20"
-                        : day === today
-                          ? "border-amber-300/70 bg-amber-300/10"
-                          : "border-white/10 bg-white/5";
+                  const Icon = !activity ? Plus : isLiftDay(activity) ? Dumbbell : activity === "soccer" ? Goal : Footprints;
                   return (
-                    <article key={day} className={`flex min-h-44 flex-col rounded-3xl border p-3 ${tone}`}>
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <p className="text-[11px] tracking-[0.16em] text-zinc-400 uppercase">{label}</p>
-                          <p className="font-heading text-2xl leading-none">{formatDayLabel(day).split(", ")[1] ?? day}</p>
-                        </div>
-                        {day === today ? <span className="rounded-full bg-amber-300 px-2 py-0.5 text-[10px] text-black">Today</span> : null}
-                      </div>
-                      <p className="mt-3 font-heading text-2xl leading-none">{activity ? ACTIVITY_LABEL[activity] : "Open"}</p>
-                      <select
-                        className="mt-2 h-9 rounded-xl border border-white/10 bg-black/30 px-2 text-xs"
+                    <article key={day} className="day" data-state={status} aria-current={day === today ? "date" : undefined}>
+                      <Link href={`/session?day=${day}`} aria-label={`Log session for ${formatDayLabel(day)}`}>
+                        <span>{label} {formatDayLabel(day).split(", ")[1]}</span>
+                        <Icon size={22} strokeWidth={1.7}/>
+                      </Link>
+                      <select aria-label={`Activity for ${day}`}
                         value={activity ?? ""}
                         disabled={busy}
                         onChange={(event) =>
                           void save({ day, activity: event.target.value === "" ? null : event.target.value })
                         }
                       >
-                        <option value="">Choose activity</option>
+                        <option value="">Set activity</option>
                         {ACTIVITIES.map((item) => (
                           <option key={item.id} value={item.id}>
                             {item.label}
                           </option>
                         ))}
                       </select>
-                      <div className="mt-auto flex gap-1 pt-3">
+                      <div className="marks">
                         <button
                           type="button"
                           disabled={busy}
                           onClick={() => void save({ day, status: status === "done" ? null : "done" })}
-                          className={`h-8 flex-1 rounded-full text-xs ${status === "done" ? "bg-emerald-400 text-black" : "bg-emerald-400/15 text-emerald-200"}`}
+                          aria-label="Done" aria-pressed={status === "done"}
                         >
-                          Done
+                          <Check size={16}/>
                         </button>
                         <button
                           type="button"
                           disabled={busy}
                           onClick={() => void save({ day, status: status === "missed" ? null : "missed" })}
-                          className={`h-8 flex-1 rounded-full text-xs ${status === "missed" ? "bg-red-400 text-black" : "bg-red-400/15 text-red-200"}`}
+                          aria-label="Missed" aria-pressed={status === "missed"}
                         >
-                          Missed
+                          <X size={16}/>
                         </button>
                       </div>
-                      <Link href={`/session?day=${day}`} className="mt-2 flex h-10 items-center justify-center rounded-full bg-white/10 text-sm text-amber-100">
-                        Log session
-                      </Link>
                     </article>
                   );
                 })}
               </div>
-              <aside className="rounded-3xl border border-white/10 bg-black/30 p-4">
-                <p className="text-[11px] tracking-[0.16em] text-zinc-400 uppercase">Week {weekIndex + 1}</p>
-                <p className="mt-3 font-heading text-4xl leading-none">{Math.round(totals.weight).toLocaleString()}</p>
-                <p className="text-xs text-zinc-400">{board.units} lifted</p>
-                <p className="mt-4 font-heading text-4xl leading-none">{totals.miles ? totals.miles.toFixed(1) : "0"}</p>
-                <p className="text-xs text-zinc-400">miles run</p>
+              <aside className="rounded-2xl border border-border bg-white p-4">
+                <p className="text-[11px] tracking-[0.16em] text-muted-foreground uppercase">Week {weekIndex + 1}</p>
+                <p className="mt-3 font-heading text-2xl leading-none">{Math.round(totals.weight).toLocaleString()}</p>
+                <p className="text-xs text-muted-foreground">{board.units} lifted</p>
+                <p className="mt-4 font-heading text-2xl leading-none">{totals.miles ? totals.miles.toFixed(1) : "0"}</p>
+                <p className="text-xs text-muted-foreground">miles run</p>
               </aside>
             </section>
           );
         })}
       </div>
 
-      <section className="rounded-3xl border border-white/10 bg-white/5 p-4">
-        <h2 className="font-heading text-3xl">Usual week</h2>
-        <p className="mt-1 text-sm text-zinc-400">Set the activity each weekday starts with. Any day on the board can still be changed.</p>
+      <details className="settings">
+        <summary><SlidersHorizontal size={17}/> Edit weekly split</summary>
+      <section className="rounded-2xl border border-border bg-white p-4">
+        <h2 className="font-heading text-2xl">Usual week</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Set the activity each weekday starts with. Any day on the board can still be changed.</p>
         <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-7">
           {WEEKDAYS.map((label, index) => (
-            <label key={label} className="text-xs text-zinc-400">
+            <label key={label} className="text-xs text-muted-foreground">
               {label}
               <select
-                className="mt-1 h-10 w-full rounded-xl border border-white/10 bg-black/30 px-2 text-sm text-white"
+                className="mt-1 h-10 w-full rounded-xl border border-border bg-white px-2 text-sm text-foreground"
                 value={board.weekTemplate[index] ?? ""}
                 disabled={busy}
                 onChange={(event) =>
@@ -242,16 +223,16 @@ export default function BoardPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-white/10 bg-white/5 p-4">
-        <h2 className="font-heading text-3xl">My split</h2>
-        <p className="mt-1 text-sm text-zinc-400">Put the lifts you want on each lifting day. The session page starts from this list.</p>
+      <section className="rounded-2xl border border-border bg-white p-4">
+        <h2 className="font-heading text-2xl">My split</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Put the lifts you want on each lifting day. The session page starts from this list.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {LIFT_DAYS.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setSplitDay(item.id)}
-              className={`rounded-full px-3 py-1 text-sm ${splitDay === item.id ? "bg-amber-300 text-black" : "bg-white/10"}`}
+              className={`rounded-full px-3 py-1 text-sm ${splitDay === item.id ? "bg-primary text-white" : "bg-stone-100"}`}
             >
               {item.label}
             </button>
@@ -272,7 +253,7 @@ export default function BoardPage() {
                     )
                   }
                   className={`rounded-2xl border px-3 py-2 text-left text-sm ${
-                    selected ? "border-amber-300 bg-amber-300/15" : "border-white/10 bg-black/20"
+                    selected ? "border-primary bg-emerald-50" : "border-border bg-stone-50"
                   }`}
                 >
                   {exercise.name}
@@ -292,7 +273,7 @@ export default function BoardPage() {
             value={customName}
             onChange={(event) => setCustomName(event.target.value)}
             placeholder="Add a lift that is not on the list"
-            className="h-11 flex-1 rounded-xl border border-white/10 bg-black/30 px-3 text-sm"
+            className="h-11 flex-1 rounded-xl border border-border bg-white px-3 text-sm"
           />
           <Button type="submit" variant="outline" disabled={busy}>
             Add lift
@@ -300,7 +281,9 @@ export default function BoardPage() {
         </form>
       </section>
 
-      {message ? <p className="text-sm text-amber-200">{message}</p> : null}
+      </details>
+      {board.simulated && <p className="text-xs text-muted-foreground">Local preview · Workouts stay on this server.</p>}
+      {message ? <p className="text-sm text-primary">{message}</p> : null}
     </div>
   );
 }

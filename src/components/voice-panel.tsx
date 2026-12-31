@@ -55,11 +55,11 @@ export function VoicePanel({
   }
 
   return (
-    <section className="rounded-3xl border border-amber-300/20 bg-amber-300/8 p-4">
+    <section className="rounded-2xl border border-border bg-white p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-heading text-2xl">Say it</p>
-          <p className="mt-1 text-sm text-zinc-300">{hint}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{hint}</p>
         </div>
         <Button type="button" onClick={start} disabled={listening}>
           {listening ? "Listening…" : "Talk"}
@@ -76,13 +76,13 @@ export function VoicePanel({
           value={heard}
           onChange={(event) => setHeard(event.target.value)}
           placeholder="Or type: bench press 185, 3 sets of 8, hard"
-          className="h-11 flex-1 rounded-xl border border-white/10 bg-black/30 px-3 text-sm"
+          className="h-11 flex-1 rounded-xl border border-border bg-white px-3 text-sm"
         />
         <Button type="submit" variant="outline">
           Use
         </Button>
       </form>
-      {error ? <p className="mt-2 text-sm text-red-300">{error}</p> : null}
+      {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
     </section>
   );
 }
