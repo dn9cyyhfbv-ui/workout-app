@@ -146,7 +146,7 @@ export default function BoardPage() {
                         <span>{label} {formatDayLabel(day).split(", ")[1]}</span>
                         <Icon size={22} strokeWidth={1.7}/>
                       </Link>
-                      <select aria-label={`Activity for ${day}`}
+                      <select className="activity-select" aria-label={`Activity for ${day}`}
                         value={activity ?? ""}
                         disabled={busy}
                         onChange={(event) =>
