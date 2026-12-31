@@ -1,5 +1,6 @@
 "use client";
 
+import { Mic } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -179,17 +180,17 @@ function SessionForm({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="mx-auto max-w-2xl space-y-5">
       <div>
-        <p className="text-xs tracking-[0.2em] text-amber-300 uppercase">Session</p>
-        <h1 className="font-heading text-5xl leading-none">{formatDayLabel(day)}</h1>
-        <p className="mt-2 text-zinc-300">Enter what you did. The only comparison that matters is last time.</p>
+        <p className="text-xs tracking-[0.2em] text-primary uppercase">Session</p>
+        <h1 className="font-heading text-4xl leading-none">{formatDayLabel(day)}</h1>
+        <p className="mt-2 text-muted-foreground">Compare each effort with your last session.</p>
       </div>
 
-      <label className="block text-sm text-zinc-300">
+      <label className="block text-sm text-muted-foreground">
         Activity
         <select
-          className="mt-1 h-12 w-full rounded-2xl border border-white/10 bg-black/30 px-3 text-base"
+          className="mt-1 h-12 w-full rounded-2xl border border-border bg-white px-3 text-base"
           value={activity}
           onChange={(event) => {
             const next = event.target.value as ActivityId | "";
@@ -208,10 +209,13 @@ function SessionForm({
         </select>
       </label>
 
-      <VoicePanel
-        hint="Say a lift, a run, or soccer and how it felt. Example: incline dumbbell press 70, 3 sets of 8, medium."
-        onHeard={hear}
-      />
+      <details className="voice">
+        <summary><Mic size={16}/> Voice entry</summary>
+        <VoicePanel
+          hint="Say a lift, a run, or soccer and how it felt. Example: incline dumbbell press 70, 3 sets of 8, medium."
+          onHeard={hear}
+        />
+      </details>
 
       {kind === "lift" ? <RestTimer /> : null}
 
@@ -220,9 +224,9 @@ function SessionForm({
           {lifts.map((lift, index) => {
             const previous = lift.exerciseId ? previousLift(snapshot, lift.exerciseId, day) : null;
             return (
-              <article key={`${lift.exerciseId}-${index}`} className="rounded-3xl border border-white/10 bg-white/5 p-4">
+              <article key={`${lift.exerciseId}-${index}`} className="rounded-2xl border border-border bg-white p-4">
                 <select
-                  className="h-11 w-full rounded-xl border border-white/10 bg-black/30 px-3"
+                  className="h-11 w-full rounded-xl border border-border bg-white px-3"
                   value={lift.exerciseId}
                   onChange={(event) => updateLift(index, { exerciseId: event.target.value })}
                 >
@@ -233,7 +237,7 @@ function SessionForm({
                     </option>
                   ))}
                 </select>
-                <p className="mt-2 text-sm text-amber-100">
+                <p className="mt-2 text-sm text-primary">
                   {previous
                     ? `Last time: ${previous.weight ?? "—"} ${snapshot.units} · ${previous.sets ?? "—"} × ${previous.reps ?? "—"}${previous.effort ? ` · ${previous.effort}` : ""}`
                     : lift.exerciseId
@@ -241,39 +245,47 @@ function SessionForm({
                       : "Pick the exercise to see last time."}
                 </p>
                 <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
-                  <input
-                    value={lift.weight}
-                    onChange={(event) => updateLift(index, { weight: event.target.value })}
-                    inputMode="decimal"
-                    placeholder={`Weight ${snapshot.units}`}
-                    className="h-12 rounded-xl border border-white/10 bg-black/30 px-3"
-                  />
-                  <input
-                    value={lift.sets}
-                    onChange={(event) => updateLift(index, { sets: event.target.value })}
-                    inputMode="numeric"
-                    placeholder="Sets"
-                    className="h-12 rounded-xl border border-white/10 bg-black/30 px-3"
-                  />
-                  <input
-                    value={lift.reps}
-                    onChange={(event) => updateLift(index, { reps: event.target.value })}
-                    inputMode="numeric"
-                    placeholder="Reps"
-                    className="h-12 rounded-xl border border-white/10 bg-black/30 px-3"
-                  />
-                  <select
-                    value={lift.effort}
-                    onChange={(event) => updateLift(index, { effort: event.target.value as Effort | "" })}
-                    className="h-12 rounded-xl border border-white/10 bg-black/30 px-3"
-                  >
-                    <option value="">Effort</option>
-                    {EFFORTS.map((item) => (
-                      <option key={item} value={item}>
-                        {item}
-                      </option>
-                    ))}
-                  </select>
+                  <label>Weight ({snapshot.units})
+                    <input
+                      value={lift.weight}
+                      onChange={(event) => updateLift(index, { weight: event.target.value })}
+                      inputMode="decimal"
+                      placeholder={`Weight ${snapshot.units}`}
+                      className="h-12 rounded-xl border border-border bg-white px-3"
+                    />
+                  </label>
+                  <label>Sets
+                    <input
+                      value={lift.sets}
+                      onChange={(event) => updateLift(index, { sets: event.target.value })}
+                      inputMode="numeric"
+                      placeholder="Sets"
+                      className="h-12 rounded-xl border border-border bg-white px-3"
+                    />
+                  </label>
+                  <label>Reps
+                    <input
+                      value={lift.reps}
+                      onChange={(event) => updateLift(index, { reps: event.target.value })}
+                      inputMode="numeric"
+                      placeholder="Reps"
+                      className="h-12 rounded-xl border border-border bg-white px-3"
+                    />
+                  </label>
+                  <label>Effort
+                    <select
+                      value={lift.effort}
+                      onChange={(event) => updateLift(index, { effort: event.target.value as Effort | "" })}
+                      className="h-12 rounded-xl border border-border bg-white px-3"
+                    >
+                      <option value="">Effort</option>
+                      {EFFORTS.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 </div>
               </article>
             );
@@ -289,8 +301,8 @@ function SessionForm({
       ) : null}
 
       {kind === "run" ? (
-        <section className="rounded-3xl border border-white/10 bg-white/5 p-4">
-          <p className="text-sm text-amber-100">
+        <section className="rounded-2xl border border-border bg-white p-4">
+          <p className="text-sm text-primary">
             {lastRun
               ? `Last ${activity === "short_run" ? "short" : "long"} run: ${lastRun.miles ?? "—"} miles at ${formatPace(lastRun.paceSeconds)}${lastRun.effort ? ` · ${lastRun.effort}` : ""}`
               : "No earlier run of this kind yet."}
@@ -301,18 +313,18 @@ function SessionForm({
               onChange={(event) => setMiles(event.target.value)}
               inputMode="decimal"
               placeholder="Miles"
-              className="h-12 rounded-xl border border-white/10 bg-black/30 px-3"
+              className="h-12 rounded-xl border border-border bg-white px-3"
             />
             <input
               value={pace}
               onChange={(event) => setPace(event.target.value)}
               placeholder="Pace, like 9:30"
-              className="h-12 rounded-xl border border-white/10 bg-black/30 px-3"
+              className="h-12 rounded-xl border border-border bg-white px-3"
             />
             <select
               value={effort}
               onChange={(event) => setEffort(event.target.value as Effort | "")}
-              className="h-12 rounded-xl border border-white/10 bg-black/30 px-3"
+              className="h-12 rounded-xl border border-border bg-white px-3"
             >
               <option value="">Effort</option>
               {EFFORTS.map((item) => (
@@ -326,12 +338,12 @@ function SessionForm({
       ) : null}
 
       {kind === "soccer" ? (
-        <section className="rounded-3xl border border-white/10 bg-white/5 p-4">
-          <p className="text-sm text-zinc-300">Soccer only needs how it felt.</p>
+        <section className="rounded-2xl border border-border bg-white p-4">
+          <p className="text-sm text-muted-foreground">Soccer only needs how it felt.</p>
           <select
             value={effort}
             onChange={(event) => setEffort(event.target.value as Effort | "")}
-            className="mt-3 h-12 w-full rounded-xl border border-white/10 bg-black/30 px-3"
+            className="mt-3 h-12 w-full rounded-xl border border-border bg-white px-3"
           >
             <option value="">Effort</option>
             {EFFORTS.map((item) => (
@@ -343,7 +355,7 @@ function SessionForm({
         </section>
       ) : null}
 
-      {message ? <p className="text-sm text-amber-200">{message}</p> : null}
+      {message ? <p className="text-sm text-primary">{message}</p> : null}
 
       <div className="flex gap-2">
         <Button className="h-12 flex-1" onClick={() => void save()} disabled={saving}>

@@ -17,13 +17,12 @@ export function RestTimer() {
   const rest = String(seconds % 60).padStart(2, "0");
 
   return (
-    <section className="rounded-3xl border border-white/10 bg-black/30 p-4">
-      <p className="text-xs tracking-[0.18em] text-amber-300 uppercase">Rest</p>
-      <p className="font-heading text-6xl leading-none">
+    <section className="timer rounded-2xl border border-border bg-white p-4">
+      <p className="text-xs tracking-[0.18em] text-primary uppercase">Rest</p>
+      <p className="font-heading text-3xl leading-none">
         {minutes}:{rest}
       </p>
-      <p className="mt-2 text-sm text-zinc-400">Start this when a set ends. It counts how long you wait.</p>
-      <div className="mt-3 flex gap-2">
+      <div className="flex gap-2">
         <Button type="button" onClick={() => setRunning((value) => !value)}>
           {running ? "Pause" : seconds > 0 ? "Resume" : "Start rest"}
         </Button>
